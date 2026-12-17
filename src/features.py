@@ -21,8 +21,8 @@ def haversine_miles(
     return 2.0 * r_miles * np.arcsin(np.sqrt(np.clip(a, 0.0, 1.0)))
 
 
-def _add_calendar_features(df: pd.DataFrame, include_doy_cyclical: bool = True)  -> pd.DataFrame:
-    dt = pd.to_datetime(df["date"]) 
+def _add_calendar_features(df: pd.DataFrame, include_doy_cyclical: bool = True) -> pd.DataFrame:
+    dt = pd.to_datetime(df["date"])
     out = pd.DataFrame(index=df.index)
     day_of_year = dt.dt.dayofyear
     out["day_of_month"] = dt.dt.day
